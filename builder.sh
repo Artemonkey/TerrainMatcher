@@ -21,9 +21,8 @@ fi
 if [[ $# -lt 1 || -z "${1:-}" ]]; then
     EXECUTABLE_ENTRYPOINT="$DEFAULT_ENTRYPOINT"
     printf \
-    "Используется точка входа по умолчанию: ${DEFAULT_ENTRYPOINT}.\n
-    Изменить точку входа можно при запуске этого скрипта: \n
-    \t./$0 <файл.py>\n"
+    "Используется точка входа по умолчанию: %s. Изменить точку входа можно при запуске этого скрипта:
+    $0 <файл.py>\n" "$DEFAULT_ENTRYPOINT"
 else
     # Запись точки входа основного приложения
     EXECUTABLE_ENTRYPOINT="$1"
@@ -31,14 +30,14 @@ fi
 
 if [[ -f $EXECUTABLE_ENTRYPOINT ]]; then
     echo 'Ожидайте сборку приложения...'
-    pyinstaller -F $EXECUTABLE_ENTRYPOINT
+    pyinstaller -F "$EXECUTABLE_ENTRYPOINT"
     # Сохранение статуса выполнения PyInstaller в переменную
     build_exit_code=$?
     # Для Linux нет опции --windowed/--noconsole, она актуальна только для Windows/macOS
 else
     printf \
-    "Входной файл ${EXECUTABLE_ENTRYPOINT} не существует. Убедитесь в правильности ввода \n
-    и повторите запуск этого скрипта. Завершение работы.\n"
+    "Входной файл %s не существует. Убедитесь в правильности ввода и повторите запуск
+этого скрипта. Завершение работы.\n" "$EXECUTABLE_ENTRYPOINT"
     exit 1
 fi
 
